@@ -1366,7 +1366,7 @@ http-response ^https?:\/\/tft-app\.cdtft\.cn\/gateway-customer\/tftapp\/tft-ams\
 
 # ======= V ======= #
 # V2EX
-http-response ^https?:\/\/.*v2ex\.com\/($|t\/\d+) script-path = https://raw.githubusercontent.com/ddgksf2013/Scripts/master/v2ex.js, requires-body = true, tag = [墨鱼去开屏2.0]V2EX
+# http-response ^https?:\/\/.*v2ex\.com\/($|t\/\d+) script-path = https://raw.githubusercontent.com/ddgksf2013/Scripts/master/v2ex.js, requires-body = true, tag = [墨鱼去开屏2.0]V2EX
 
 # ======= W ======= #
 # WeiXin 110
