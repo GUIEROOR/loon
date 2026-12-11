@@ -22,7 +22,7 @@ DOMAIN, gather.colorfulclouds.net, REJECT
 ^https?:\/\/api\.caiyunapp\.com\/v1\/activity reject-dict
 ^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) reject-dict
 ^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) reject-dict
-^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\? mock-response-body data-type=json data-path="https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json" status-code=200
+^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\? mock-response-body data-type=json data-path="https://raw.githubusercontent.com/GUIEROOR/Myloon/main/EnXiu/caiyun.json" status-code=200
 
 [Script]
 # 共享会员
