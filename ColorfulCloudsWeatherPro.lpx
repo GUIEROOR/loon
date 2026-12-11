@@ -1,13 +1,17 @@
-#!name = 彩云天气 · 去广告修复
-#!desc = 活动推广净化，移除失效远程依赖；保留真实会员及天气数据。
+#!name = 彩云天气Pro
+#!desc = 过滤彩云天气广告，解锁SVIP功能。\n解锁功能需App版本低于7.20.2。
 #!openUrl = https://apps.apple.com/app/id1067198688
 #!author = RuCu6[https://github.com/RuCu6], Keywos[https://github.com/Keywos], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
-#!tag = 去广告
+#!tag = 去广告, 解锁会员
 #!system = 
 #!system_version = 
 #!loon_version = 3.3.7(921)
-#!homepage = https://github.com/GUIEROOR/loon
-#!date = 2026-12-12
+#!homepage = https://github.com/sooyaaabo/Loon/blob/main/README.md
+#!icon = https://loon.103516.xyz/Icon/App-Icon/ColorfulCloudsWeatherPro.png
+#!date = 2025-12-16 20:00
+
+# 2025-05-13 15:17:08
+# https://kelee.one/Tool/Loon/Lpx/ColorfulClouds_remove_ads.lpx
 
 [Rule]
 DOMAIN, abyss.cyapi.cn, REJECT
@@ -15,12 +19,18 @@ DOMAIN, ad.cyapi.cn, REJECT
 DOMAIN, gather.colorfulclouds.net, REJECT
 
 [Rewrite]
-# Preserve account, product, trial and weather APIs.
-^https:\/\/starplucker\.cyapi\.cn\/v3\/operation\/homefeatures(?:\?|$) reject-dict
+^https?:\/\/api\.caiyunapp\.com\/v1\/activity reject-dict
+^https:\/\/biz\.cyapi\.cn\/(p\/v1\/entries|p\/v1\/trial_card\/info|v2\/product) reject-dict
+^https:\/\/starplucker\.cyapi\.cn\/v3\/(config\/cypage\/\w+\/conditions|notification\/message_center|operation\/homefeatures) reject-dict
+^https?:\/\/wrapper\.cyapi\.cn\/v1\/activity\? mock-response-body data-type=json data-path="https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json" status-code=200
 
 [Script]
-# Single activity response filter; no remote JSON mock or account rewrite.
-http-response ^https?:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)\/v1\/activity(?:\?|$) script-path = https://raw.githubusercontent.com/GUIEROOR/loon/main/scripts/ColorfulClouds_remove_ads.js, requires-body = true, timeout = 10, tag = [彩云天气]活动推广净化
+# 共享会员
+http-request ^https:\/\/wrapper\.cyapi\.cn\/v1\/(nafp\/origin_images|satellite)\? script-path = https://loon.103516.xyz/Script/ColorfulCloudsWeatherPro/ColorfulCloudsWeatherPro.js, tag = [彩云天气]共享会员
+http-response ^https:\/\/biz\.cyapi\.cn\/(api\/v1\/user_detail|p\/v1\/vip_info|v2\/user) script-path = https://loon.103516.xyz/Script/ColorfulCloudsWeatherPro/ColorfulCloudsWeatherPro.js, requires-body = true, tag = [彩云天气]共享会员
+
+# 底部菜单栏,活动推广
+http-response ^https:\/\/(wrapper\.cyapi\.cn|api\.caiyunapp\.com|cdn-w\.caiyunapp\.com)\/v1\/activity\? script-path = https://loon.103516.xyz/Script/ColorfulCloudsWeatherPro/ColorfulCloudsWeatherPro.js, requires-body = true, tag = [彩云天气]移除广告
 
 [MitM]
-hostname = starplucker.cyapi.cn, api.caiyunapp.com, cdn-w.caiyunapp.com, wrapper.cyapi.cn
+hostname = biz.cyapi.cn, starplucker.cyapi.cn, api.caiyunapp.com, cdn-w.caiyunapp.com, wrapper.cyapi.cn
