@@ -1,5 +1,5 @@
-#!name = 哔哩哔哩 · 空降修复 R3
-#!desc = 过滤哔哩哔哩广告 | 空降修复 R3 (2026-12-12)
+#!name = 哔哩哔哩 · 空降修复 R4
+#!desc = 过滤哔哩哔哩广告 | 空降修复 R4 (2026-12-12)
 #!openUrl = https://apps.apple.com/app/id736536022
 #!author = RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], Maasea[https://github.com/Maasea], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!tag = 去广告
@@ -21,10 +21,13 @@ displayUpList = select, "auto", "show", "hide", tag = [动态]中[最常访问]�
 purifyComment = switch, true, tag = [评论区]过滤置顶评论广告, desc = true: 开启; false: 关闭;
 optimizeRequest = switch, true, tag =[评论区]优化加载, desc = true: 开启; false: 关闭;
 bsb = switch, true, tag = [空降助手]跳过视频内插播广告
-bsbHost = select, "auto", "bsb.prts.cc", "bsb.mugendaimewtype.com", tag = 空降助手服务器, desc = auto: 自动切换（推荐）；其他选项为仅使用指定服务器
+bsbHost = select, "auto", "bsb.nekoha149.dpdns.org", "bsb.yqu.moe", "bsb.958008.xyz", "bsb.prts.cc", "bsb.mugendaimewtype.com", tag = 空降助手服务器, desc = auto: 优先可用镜像并自动切换；手动模式仅使用所选节点
 logLevel = select, "error", "warn", "info", "debug", "off", tag = 日志等级, desc = 选择日志输出等级
 
 [Rule]
+DOMAIN, bsb.nekoha149.dpdns.org, PROXY
+DOMAIN, bsb.yqu.moe, PROXY
+DOMAIN, bsb.958008.xyz, PROXY
 DOMAIN, bsb.prts.cc, PROXY
 DOMAIN, bsb.mugendaimewtype.com, PROXY
 
@@ -88,9 +91,9 @@ AND, ((DOMAIN-SUFFIX, chat.bilibili.com), (OR, ((DOMAIN-KEYWORD, stun), (DOMAIN-
 # ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\? response-body-json-jq '.data.vip |= if . != null and .status == 0 then . + { status: 1, type: 2, due_date: 9005270400000, role: 15 } else . end'
 
 [Script]
-# SponsorBlock R3: auto failover; HTTP client uses current routing; set plugin PROXY below.
-request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://raw.githubusercontent.com/GUIEROOR/loon/main/bilibili-r3/bilibili.protobuf.request.js", {${purifyComment}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${optimizeRequest}, tag="bilibili.request"
-request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(?:unite)?\.v1\.View\/ViewProgress)$/ then script("https://raw.githubusercontent.com/GUIEROOR/loon/main/bilibili-r3/bilibili.protobuf.request.js", {${bsbHost}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${bsb}, tag="bilibili.airborne"
+# SponsorBlock R4: mirror priority, health cooldown, bounded retries; set plugin PROXY below.
+request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$/ then script("https://raw.githubusercontent.com/GUIEROOR/loon/main/bilibili-r4/bilibili.protobuf.request.js", {${purifyComment}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${optimizeRequest}, tag="bilibili.request"
+request if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:community\.service\.dm\.v1\.DM\/DmSegMobile|app\.view(?:unite)?\.v1\.View\/ViewProgress)$/ then script("https://raw.githubusercontent.com/GUIEROOR/loon/main/bilibili-r4/bilibili.protobuf.request.js", {${bsbHost}, ${logLevel}}) with requires_body=true, binary_body_mode=true, timeout=10, enable=${bsb}, tag="bilibili.airborne"
 response if ${url} ~= /^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.(?:show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(?:unite)?\.v1\.View\/(?:View|ViewProgress|RelatesFeed|AIRelateAsync)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$/ then script("https://raw.githubusercontent.com/kokoryh/Sparkle/6afa4746835781bd32ec9744337998201672471b/dist/bilibili.protobuf.response.js", {${displayUpList}, ${purifyComment}, ${bsb}, ${logLevel}}) with requires_body=true, binary_body_mode=true, tag="bilibili.protobuf"
 
 [MitM]
