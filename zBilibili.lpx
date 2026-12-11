@@ -1,5 +1,5 @@
-#!name = 哔哩哔哩
-#!desc = 过滤哔哩哔哩广告
+#!name = 哔哩哔哩 · 空降修复 R2
+#!desc = 过滤哔哩哔哩广告 | 空降修复 R2 (2026-12-12)
 #!openUrl = https://apps.apple.com/app/id736536022
 #!author = RuCu6[https://github.com/RuCu6], kokoryh[https://github.com/kokoryh], Maasea[https://github.com/Maasea], 可莉🅥[https://github.com/luestr/ProxyResource/blob/main/README.md]
 #!tag = 去广告
@@ -18,16 +18,16 @@
 
 [Argument]
 displayUpList = select, "auto", "show", "hide", tag = [动态]中[最常访问]的显示方式, desc = auto: 仅当列表中存在直播状态时显示; show: 始终显示; hide: 始终隐藏;
-purifyComment = switch, true, false, tag = [评论区]过滤置顶评论广告, desc = true: 开启; false: 关闭;
-optimizeRequest = switch, true, false, tag =[评论区]优化加载, desc = true: 开启; false: 关闭;
+purifyComment = switch, true, tag = [评论区]过滤置顶评论广告, desc = true: 开启; false: 关闭;
+optimizeRequest = switch, true, tag =[评论区]优化加载, desc = true: 开启; false: 关闭;
 bsb = switch, true, tag = [空降助手]跳过视频内插播广告
 bsbHost = input, "bsb.prts.cc", tag = 空降助手域名, desc = 可手动切换至 bsb.mugendaimewtype.com
 bsbPolicy = input, "全球手动策略", tag = 空降助手策略, desc = 使用现有全球手动策略；也可输入 DIRECT
 logLevel = select, "error", "warn", "info", "debug", "off", tag = 日志等级, desc = 选择日志输出等级
 
 [Rule]
-DOMAIN, bsb.prts.cc, 全球手动策略
-DOMAIN, bsb.mugendaimewtype.com, 全球手动策略
+DOMAIN, bsb.prts.cc, PROXY
+DOMAIN, bsb.mugendaimewtype.com, PROXY
 
 # 阻止B站备用域名访问
 DOMAIN, api.biliapi.com, REJECT
