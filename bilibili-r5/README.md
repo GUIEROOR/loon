@@ -1,0 +1,3 @@
+# SponsorBlock R5
+
+GPL-3.0, based on kokoryh/Sparkle commit 6afa4746835781bd32ec9744337998201672471b. Original author credits retained. Upstream source/build: https://github.com/kokoryh/Sparkle/tree/6afa4746835781bd32ec9744337998201672471b . Replace the original function `sn` (before `function kt`) with `sponsorblock-fetch.js` to reproduce. R5 preserves R4's static mirror list, health cooldown, and bounded failover. Fix: return explicit status and body because Loon response adapters expose body through prototype inheritance; object spread discards it. Regression tests use inherited response fields and the actual segment parser. Only health metadata is persisted. Real playback still requires device verification.
